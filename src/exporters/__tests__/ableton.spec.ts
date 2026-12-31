@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 
 import AbletonAsclExporter from '../ableton'
+import { Interval, evaluateExpression } from 'sonic-weave'
 import { getTestData } from './test-data'
 import { NEWLINE_TEST, UNIX_NEWLINE, WINDOWS_NEWLINE } from '../../constants'
 
@@ -50,5 +51,16 @@ describe('Scala exporters', () => {
     const output = sclExporter.getFileContents()
 
     expect(output).toContain('! @ABL NOTE_NAMES "2/1" "A“B“C"')
+  })
+
+  it('keeps an octave written in cents as cents', () => {
+    const params = getTestData('cents test')
+    params.relativeIntervals = ['1200.0', '2/1'].map(
+      (source) => evaluateExpression(source) as Interval
+    )
+    params.labels = ['1200.0', '2/1']
+    const lines = new AbletonAsclExporter(params).getFileContents().split(params.newline)
+    expect(lines).toContain('1200.00000000 ! 1200.0')
+    expect(lines).toContain('2/1 ! 2/1')
   })
 })

@@ -35,7 +35,8 @@ export default class AbletonAsclExporter extends BaseExporter {
 
     for (let i = 0; i < intervals.length; i++) {
       const monzo = intervals[i].value.abs()
-      if (monzo.isFractional()) {
+      // Keep cents the user typed as cents, even if they equal a ratio like 1200.0 = 2/1
+      if (monzo.isFractional() && intervals[i].node?.type !== 'CentsLiteral') {
         const { numerator, denominator } = monzo.toBigNumeratorDenominator()
         if (
           numerator <= AbletonAsclExporter.maxInteger &&
