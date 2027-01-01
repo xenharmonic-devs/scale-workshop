@@ -35,14 +35,13 @@ export abstract class TextImporter {
     if (!files.length) {
       throw new Error('Missing file')
     }
+    const file = files[0]
     const reader = new FileReader()
 
-    return new Promise<ImportResult>((resolve, reject) => {
-      reader.addEventListener('load', () =>
-        resolve(this.parseText(reader.result as string, files[0].name))
-      )
+    return new Promise<string>((resolve, reject) => {
+      reader.addEventListener('load', () => resolve(reader.result as string))
       reader.addEventListener('error', reject)
-      reader.readAsText(files[0])
-    })
+      reader.readAsText(file)
+    }).then((text) => this.parseText(text, file.name))
   }
 }
