@@ -26,6 +26,7 @@ function doExport() {
     midiOctaveOffset: props.midiOctaveOffset,
     scaleUrl: props.scaleUrl,
     remapKontaktSamples: store.remapKontaktSamples,
+    kontaktDetuneOnly: store.kontaktDetuneOnly,
 
     // Use dummy lists.
     // Kontakt is the only exporter that doesn't do anything with specific scale lines or labels.
@@ -50,6 +51,15 @@ function doExport() {
         <div class="control checkbox-container">
           <input type="checkbox" id="kontakt-remap" v-model="store.remapKontaktSamples" />
           <label for="kontakt-remap">Remap samples to prevent extreme retuning</label>
+        </div>
+        <div class="control checkbox-container">
+          <input
+            type="checkbox"
+            id="kontakt-detune-only"
+            v-model="store.kontaktDetuneOnly"
+            :disabled="!store.remapKontaktSamples"
+          />
+          <label for="kontakt-detune-only">Detune only (never tune a sample upwards)</label>
         </div>
       </div>
     </template>
