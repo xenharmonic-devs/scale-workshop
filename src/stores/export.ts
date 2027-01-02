@@ -44,6 +44,7 @@ export const useExportStore = defineStore('export', () => {
   const includeColors = ref(false)
 
   const remapKontaktSamples = ref(true)
+  const kontaktDetuneOnly = ref(false)
 
   return {
     korgModel,
@@ -59,6 +60,7 @@ export const useExportStore = defineStore('export', () => {
     includeLabels,
     commentLabels,
     includeColors,
-    remapKontaktSamples
+    remapKontaktSamples,
+    kontaktDetuneOnly
   }
 })

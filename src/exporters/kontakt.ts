@@ -22,6 +22,7 @@ export default class KontaktExporter extends BaseExporter {
     const newline = this.params.newline
     const baseMidiNote = this.params.scale.baseMidiNote
     const remapSamples = this.params.remapKontaktSamples ?? true
+    const detuneOnly = this.params.kontaktDetuneOnly ?? false
 
     // assemble the kontakt script contents
     let file = '{**************************************' + newline
@@ -50,6 +51,15 @@ export default class KontaktExporter extends BaseExporter {
       if (!remapSamples) {
         cents += (noteNumber - i) * 100
         noteNumber = i
+      } else if (
+        detuneOnly &&
+        // Ignore offsets that round to zero millicents
+        cents >= 0.0005 &&
+        // There is no higher sample to detune from the last one
+        noteNumber < KontaktExporter.tuningMaxSize - 1
+      ) {
+        noteNumber += 1
+        cents -= 100
       }
 
       // if we're out of range of the default Kontakt tuning, leave note as default tuning
@@ -58,7 +68,7 @@ export default class KontaktExporter extends BaseExporter {
         file += '%tune[' + i + '] := 0' + newline
       }
 
-      // success, we're in range of another note, so we'll change the tuning +/- 50c (or by a lot if not remapping)
+      // success, we're in range of another note, so we'll change the tuning +/- 50c (-100c to 0c if only detuning, or by a lot if not remapping)
       else {
         file += '%keynum[' + i + '] := ' + noteNumber + newline
         file += '%tune[' + i + '] := ' + (cents * 1000).toFixed() + newline

@@ -33,6 +33,8 @@ export type ExporterParams = {
   rawIntervals?: Interval[]
   unisonFrequency?: TimeMonzo
   remapKontaktSamples?: boolean
+  /** Only tune remapped Kontakt samples downwards. */
+  kontaktDetuneOnly?: boolean
 }
 
 /**
